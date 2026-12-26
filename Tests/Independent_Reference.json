@@ -1,0 +1,25 @@
+{
+  "evidence": "INDEPENDENT POWERSHELL REFERENCE CALCULATIONS ONLY; PLC validation pending",
+  "samples": 1440,
+  "ledger_kWh": {
+    "PV": 362.89694190512387,
+    "Wind": 418.3421516754846,
+    "Diesel": 63.37781954704302,
+    "Import": 1339.7024433800977,
+    "Export": 0.0,
+    "Charge": 0.0,
+    "Discharge": 28.500000000000068,
+    "Served": 2212.819356507738,
+    "Unserved": 0.0008082734626334798,
+    "Curtail": 0.0,
+    "Dump": 0.0,
+    "Loss": 1.5000000000000004,
+    "Demand": 2212.8201647812007
+  },
+  "soc_min_percent": 20.0,
+  "soc_max_percent": 50.0,
+  "final_soc_percent": 20.0,
+  "max_bus_residual_kW": 1.4210854715202004E-14,
+  "ledger_residual_kWh": 1.0913936421275139E-11,
+  "battery_residual_kWh": -6.750155989720952E-14
+}

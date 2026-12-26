@@ -1,0 +1,63 @@
+Actual built-in CODESYS simulation mode asserted on Device
+Application state run
+PASS U01 | PV dark | LREAL#0
+PASS U02 | PV 800 W/m2 45 C | LREAL#42.393599999999992
+PASS U03 | PV capped | LREAL#55
+PASS U04 | PV fault zero | LREAL#0
+PASS U05 | Wind below cut-in | LREAL#0
+PASS U06 | Wind 8 m/s | LREAL#14.256319811875368
+PASS U07 | Wind rated and 24m/s | LREAL#50
+PASS U08 | Wind cut-out | LREAL#0
+PASS U09 | Invalid sensor input | LREAL#0
+PASS U10 | Battery charge energy/loss | LREAL#59.5
+PASS U11 | Battery discharge energy/loss | LREAL#39.473684210526315
+PASS U12 | Battery SOC upper limit | LREAL#6.3157894736838527
+PASS U13 | Battery reserve limit | LREAL#5.700000000000081
+PASS U14 | Conflicting battery command rejected | LREAL#50
+PASS U15 | Diesel startup delay | LREAL#0
+PASS U16 | Diesel ramp | LREAL#20
+PASS U17 | Diesel fault | LREAL#0
+PASS U18 | Surplus charge/export/curtail | LREAL#15
+PASS U19 | Island priority allocation | LREAL#30
+PASS U20 | PI equilibrium | LREAL#0
+PASS U21 | PI F disturbance recovery | LREAL#-1.7872055015123303E-07
+PASS U22 | PI V disturbance recovery | LREAL#-2.1049093104225429E-12
+PASS U23 | PI saturation anti-windup | LREAL#1
+PASS U24 | PI disabled reset | LREAL#0
+PASS T01 | Reset stopped, SOC50%, samples zero | (False, 50.0, 0.0)
+PASS T02 | Held STEP advances one, repeat edge adds one | (1.0, 2.0)
+PASS T03 | STOP freezes ledger; releasing STOP does not restart | (9.0, 9.0, 9.0)
+PASS T04 | Pause freezes; STEP while paused advances exactly 1 | (12.0, 12.0, 13.0)
+PASS T05 | Integrated PV 42.3936, wind14.2563, battery covers remaining [kW] | [42.393599999999992, 14.256319811875368, 13.350080188124636, 0.0, 0.0]
+PASS T06 | PV fault output zero and event recorded | (0.0, 1.0, 1.0)
+PASS T07 | Invalid synthetic data rejects sample, alarm10, no ledger change | (True, 0.0, 10.0)
+PASS T08 | 105kW surplus: charge40, export50, curtail15, balance zero | [40.0, 50.0, 15.0, 0.0]
+PASS T09 | Island import/export zero, critical first, no unrecorded shortage | [0.0, 0.0, 30.0, 25.0, 1.649919811875364, 13.350080188124636, 0.0]
+PASS T10 | Diesel actual 0,10,20 kW under startup/ramp | (0.0, 10.0, 20.0)
+PASS T11 | Diesel fault removes actual output, critical shortage recorded | (0.0, 50.0, 30.0)
+PASS T12 | Separate PI clocks, no disturbance equilibrium | (50.0, 1.0, 11.0, 0.0)
+PASS T13 | Live F and V respond to normalized step (bounded magnitude, nonzero correction) | (0.10063236078772064, 0.010134014537024671, [87.0, 49.937663408340121, 0.99851798338121378, 0.16039672046533218, 0.19146373039893466])
+PASS T14 | Disabled PI resets modeled correction and values | (50.0, 1.0, 0.0, 0.0)
+PASS T22 | Invalid trial locks enable; valid input alone cannot restart; explicit reset releases | (True, True, False, True)
+Full-day native ledger [1440.0, 362.89694190512387, 418.34215167548462, 63.377819547043018, 1339.7024433800977, 0.0, 0.0, 28.500000000000068, 2212.8193565077381, 0.00080827346263561133, 0.0, 0.0, 1.5000000000000004, 2212.8201647812007, 20.0, 1.0913936421275139e-11, -6.7501559897209518e-14, 1.4210854715202004e-14]
+PASS T15 | Exactly 1440 samples, full history, stopped; bus/battery ledgers close | [1440.0, 362.89694190512387, 418.34215167548462, 63.377819547043018, 1339.7024433800977, 0.0, 0.0, 28.500000000000068, 2212.8193565077381, 0.00080827346263561133, 0.0, 0.0, 1.5000000000000004, 2212.8201647812007, 20.0, 1.0913936421275139e-11, -6.7501559897209518e-14, 1.4210854715202004e-14]
+Read actual history records through 11
+Read actual history records through 131
+Read actual history records through 251
+Read actual history records through 371
+Read actual history records through 491
+Read actual history records through 611
+Read actual history records through 731
+Read actual history records through 851
+Read actual history records through 971
+Read actual history records through 1091
+Read actual history records through 1211
+Read actual history records through 1331
+PASS T16 | All 1440 native history rows in minute order and no opposing charge/import flows, SOC 20-90 | {'max_demand_residual': 0.0, 'soc_max': 49.298245614035089, 'simultaneous_flows': 0, 'out_of_bounds_soc_count': 0, 'independent_loss_kwh': 1.5000000000000004, 'max_power_residual': 1.4210854715202004e-14, 'sequence': True, 'independent_soc_residual_max_kwh': 0.0, 'soc_min': 20.0}
+PASS T21 | Independent engineering reference and actual native totals agree | [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.1315414711065017e-15, 0.0, 0.0, 0.0, 0.0]
+PASS T17 | Independent row-by-row energy sums match PLC ledger | [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS T18 | History full rejects further samples without overwrite | (1440.0, 1440.0, 1439.0)
+PASS T19 | Repeated native day deterministic ledger and SOC | ([1440.0, 362.89694190512387, 418.34215167548462, 63.377819547043018, 1339.7024433800977, 0.0, 0.0, 28.500000000000068, 2212.8193565077381, 0.00080827346263561133, 0.0, 0.0, 1.5000000000000004, 2212.8201647812007, 20.0, 1.0913936421275139e-11, -6.7501559897209518e-14, 1.4210854715202004e-14], 0.0)
+PASS T20 | Bounded 128-event capacity with explicit overflow and no hidden wrap | (128.0, True)
+Native simulator stopped and logged out
+Actual executed 46 /46; PASS 46

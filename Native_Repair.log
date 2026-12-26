@@ -1,0 +1,31 @@
+Native direct children ['Library Manager', 'FB_Battery', 'Task Configuration', 'GVL_EMS', 'FB_Wind', 'FB_PV', 'GVL_EMSTest', 'VISU_Main', 'Visualization Manager', 'Alarm Configuration', 'ST_EMSEvent', 'ST_EMSSample', 'FB_Diesel', 'FB_VirtualPI', 'FB_Dispatch', 'PRG_EMS', 'PRG_EMSTests', 'VISU_Energy', 'VISU_Quality', 'VISU_Scenario', 'VISU_Diagnostics', 'TRACE_EMS', '__VisualizationStyle']
+Native Trace actual project object exported
+Alarm configuration Alarm Configuration ['ALM_EMS', 'ALM_EMS', 'Error', 'Info', 'AlarmStorage', 'Warning']
+App clean methods: []
+Native clean complete
+No Offline Help installed | 
+Exporting object 'TRACE_EMS [Device: Plc Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_Trace_Actual.export' | TRACE_EMS
+------ Build started: Application: Device.Sim.Device.Application ------- | 
+Typify code... | 
+Cannot convert type 'Unknown type: 'Alm_AlarmConfiguration_Alarmgroup_IDs.ID_ALM_EMS'' to type 'AnyInt' | Alarm Configuration
+Ambiguous use of name 'Alm_AlarmConfiguration_Alarmgroup_IDs' | Alarm Configuration
+Related position | Alarm Configuration
+Identifier 'Alm_AlarmConfiguration_Alarmgroup_IDs' not defined | Alarm Configuration
+Cannot convert type 'Unknown type: 'Alm_AlarmConfiguration_Alarmgroup_IDs.ID_ALM_EMS'' to type 'USINT' | Alarm Configuration
+Ambiguous use of name 'Alm_AlarmConfiguration_Alarmgroup_IDs' | Alarm Configuration
+Identifier 'Alm_AlarmConfiguration_Alarmgroup_IDs' not defined | Alarm Configuration
+Compile complete -- 6 errors, 0 warnings | 
+Additional code checks ... | 
+Additional code checks complete -- 0 errors | 
+POST-REOPEN CLEAN BUILD False
+Unique manager rename limitation The name 'EMS_Alarm_Configuration' is not valid for this object.
+Removed incompatible copied/imported alarm manager only; PLC alarm history remains active; native Alarm Manager not claimed
+No Offline Help installed | 
+Exporting object 'TRACE_EMS [Device: Plc Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_Trace_Actual.export' | TRACE_EMS
+------ Build started: Application: Device.Sim.Device.Application ------- | 
+Typify code... | 
+Compile complete -- 0 errors, 0 warnings | 
+Additional code checks ... | 
+Additional code checks complete -- 0 errors | 
+FALLBACK BUILD True
+FINAL ARCHIVE CREATED D:\Project\Virtual_Smart_Microgrid_EMS\Virtual_Smart_Microgrid_EMS_Final.projectarchive

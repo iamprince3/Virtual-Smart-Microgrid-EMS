@@ -1,0 +1,285 @@
+{
+  "elapsed_s": 506.12271881103516, 
+  "passed": 46, 
+  "execution": "CODESYS built-in simulation, real PLC variable readback", 
+  "results": [
+    {
+      "expect": "PV dark", 
+      "actual": "LREAL#0", 
+      "id": "U01", 
+      "pass": true
+    }, 
+    {
+      "expect": "PV 800 W/m2 45 C", 
+      "actual": "LREAL#42.393599999999992", 
+      "id": "U02", 
+      "pass": true
+    }, 
+    {
+      "expect": "PV capped", 
+      "actual": "LREAL#55", 
+      "id": "U03", 
+      "pass": true
+    }, 
+    {
+      "expect": "PV fault zero", 
+      "actual": "LREAL#0", 
+      "id": "U04", 
+      "pass": true
+    }, 
+    {
+      "expect": "Wind below cut-in", 
+      "actual": "LREAL#0", 
+      "id": "U05", 
+      "pass": true
+    }, 
+    {
+      "expect": "Wind 8 m/s", 
+      "actual": "LREAL#14.256319811875368", 
+      "id": "U06", 
+      "pass": true
+    }, 
+    {
+      "expect": "Wind rated and 24m/s", 
+      "actual": "LREAL#50", 
+      "id": "U07", 
+      "pass": true
+    }, 
+    {
+      "expect": "Wind cut-out", 
+      "actual": "LREAL#0", 
+      "id": "U08", 
+      "pass": true
+    }, 
+    {
+      "expect": "Invalid sensor input", 
+      "actual": "LREAL#0", 
+      "id": "U09", 
+      "pass": true
+    }, 
+    {
+      "expect": "Battery charge energy/loss", 
+      "actual": "LREAL#59.5", 
+      "id": "U10", 
+      "pass": true
+    }, 
+    {
+      "expect": "Battery discharge energy/loss", 
+      "actual": "LREAL#39.473684210526315", 
+      "id": "U11", 
+      "pass": true
+    }, 
+    {
+      "expect": "Battery SOC upper limit", 
+      "actual": "LREAL#6.3157894736838527", 
+      "id": "U12", 
+      "pass": true
+    }, 
+    {
+      "expect": "Battery reserve limit", 
+      "actual": "LREAL#5.700000000000081", 
+      "id": "U13", 
+      "pass": true
+    }, 
+    {
+      "expect": "Conflicting battery command rejected", 
+      "actual": "LREAL#50", 
+      "id": "U14", 
+      "pass": true
+    }, 
+    {
+      "expect": "Diesel startup delay", 
+      "actual": "LREAL#0", 
+      "id": "U15", 
+      "pass": true
+    }, 
+    {
+      "expect": "Diesel ramp", 
+      "actual": "LREAL#20", 
+      "id": "U16", 
+      "pass": true
+    }, 
+    {
+      "expect": "Diesel fault", 
+      "actual": "LREAL#0", 
+      "id": "U17", 
+      "pass": true
+    }, 
+    {
+      "expect": "Surplus charge/export/curtail", 
+      "actual": "LREAL#15", 
+      "id": "U18", 
+      "pass": true
+    }, 
+    {
+      "expect": "Island priority allocation", 
+      "actual": "LREAL#30", 
+      "id": "U19", 
+      "pass": true
+    }, 
+    {
+      "expect": "PI equilibrium", 
+      "actual": "LREAL#0", 
+      "id": "U20", 
+      "pass": true
+    }, 
+    {
+      "expect": "PI F disturbance recovery", 
+      "actual": "LREAL#-1.7872055015123303E-07", 
+      "id": "U21", 
+      "pass": true
+    }, 
+    {
+      "expect": "PI V disturbance recovery", 
+      "actual": "LREAL#-2.1049093104225429E-12", 
+      "id": "U22", 
+      "pass": true
+    }, 
+    {
+      "expect": "PI saturation anti-windup", 
+      "actual": "LREAL#1", 
+      "id": "U23", 
+      "pass": true
+    }, 
+    {
+      "expect": "PI disabled reset", 
+      "actual": "LREAL#0", 
+      "id": "U24", 
+      "pass": true
+    }, 
+    {
+      "expect": "Reset stopped, SOC50%, samples zero", 
+      "actual": "(False, 50.0, 0.0)", 
+      "id": "T01", 
+      "pass": true
+    }, 
+    {
+      "expect": "Held STEP advances one, repeat edge adds one", 
+      "actual": "(1.0, 2.0)", 
+      "id": "T02", 
+      "pass": true
+    }, 
+    {
+      "expect": "STOP freezes ledger; releasing STOP does not restart", 
+      "actual": "(9.0, 9.0, 9.0)", 
+      "id": "T03", 
+      "pass": true
+    }, 
+    {
+      "expect": "Pause freezes; STEP while paused advances exactly 1", 
+      "actual": "(12.0, 12.0, 13.0)", 
+      "id": "T04", 
+      "pass": true
+    }, 
+    {
+      "expect": "Integrated PV 42.3936, wind14.2563, battery covers remaining [kW]", 
+      "actual": "[42.393599999999992, 14.256319811875368, 13.350080188124636, 0.0, 0.0]", 
+      "id": "T05", 
+      "pass": true
+    }, 
+    {
+      "expect": "PV fault output zero and event recorded", 
+      "actual": "(0.0, 1.0, 1.0)", 
+      "id": "T06", 
+      "pass": true
+    }, 
+    {
+      "expect": "Invalid synthetic data rejects sample, alarm10, no ledger change", 
+      "actual": "(True, 0.0, 10.0)", 
+      "id": "T07", 
+      "pass": true
+    }, 
+    {
+      "expect": "105kW surplus: charge40, export50, curtail15, balance zero", 
+      "actual": "[40.0, 50.0, 15.0, 0.0]", 
+      "id": "T08", 
+      "pass": true
+    }, 
+    {
+      "expect": "Island import/export zero, critical first, no unrecorded shortage", 
+      "actual": "[0.0, 0.0, 30.0, 25.0, 1.649919811875364, 13.350080188124636, 0.0]", 
+      "id": "T09", 
+      "pass": true
+    }, 
+    {
+      "expect": "Diesel actual 0,10,20 kW under startup/ramp", 
+      "actual": "(0.0, 10.0, 20.0)", 
+      "id": "T10", 
+      "pass": true
+    }, 
+    {
+      "expect": "Diesel fault removes actual output, critical shortage recorded", 
+      "actual": "(0.0, 50.0, 30.0)", 
+      "id": "T11", 
+      "pass": true
+    }, 
+    {
+      "expect": "Separate PI clocks, no disturbance equilibrium", 
+      "actual": "(50.0, 1.0, 11.0, 0.0)", 
+      "id": "T12", 
+      "pass": true
+    }, 
+    {
+      "expect": "Live F and V respond to normalized step (bounded magnitude, nonzero correction)", 
+      "actual": "(0.10063236078772064, 0.010134014537024671, [87.0, 49.937663408340121, 0.99851798338121378, 0.16039672046533218, 0.19146373039893466])", 
+      "id": "T13", 
+      "pass": true
+    }, 
+    {
+      "expect": "Disabled PI resets modeled correction and values", 
+      "actual": "(50.0, 1.0, 0.0, 0.0)", 
+      "id": "T14", 
+      "pass": true
+    }, 
+    {
+      "expect": "Invalid trial locks enable; valid input alone cannot restart; explicit reset releases", 
+      "actual": "(True, True, False, True)", 
+      "id": "T22", 
+      "pass": true
+    }, 
+    {
+      "expect": "Exactly 1440 samples, full history, stopped; bus/battery ledgers close", 
+      "actual": "[1440.0, 362.89694190512387, 418.34215167548462, 63.377819547043018, 1339.7024433800977, 0.0, 0.0, 28.500000000000068, 2212.8193565077381, 0.00080827346263561133, 0.0, 0.0, 1.5000000000000004, 2212.8201647812007, 20.0, 1.0913936421275139e-11, -6.7501559897209518e-14, 1.4210854715202004e-14]", 
+      "id": "T15", 
+      "pass": true
+    }, 
+    {
+      "expect": "All 1440 native history rows in minute order and no opposing charge/import flows, SOC 20-90", 
+      "actual": "{'max_demand_residual': 0.0, 'soc_max': 49.298245614035089, 'simultaneous_flows': 0, 'out_of_bounds_soc_count': 0, 'independent_loss_kwh': 1.5000000000000004, 'max_power_residual': 1.4210854715202004e-14, 'sequence': True, 'independent_soc_residual_max_kwh': 0.0, 'soc_min': 20.0}", 
+      "id": "T16", 
+      "pass": true
+    }, 
+    {
+      "expect": "Independent engineering reference and actual native totals agree", 
+      "actual": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.1315414711065017e-15, 0.0, 0.0, 0.0, 0.0]", 
+      "id": "T21", 
+      "pass": true
+    }, 
+    {
+      "expect": "Independent row-by-row energy sums match PLC ledger", 
+      "actual": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]", 
+      "id": "T17", 
+      "pass": true
+    }, 
+    {
+      "expect": "History full rejects further samples without overwrite", 
+      "actual": "(1440.0, 1440.0, 1439.0)", 
+      "id": "T18", 
+      "pass": true
+    }, 
+    {
+      "expect": "Repeated native day deterministic ledger and SOC", 
+      "actual": "([1440.0, 362.89694190512387, 418.34215167548462, 63.377819547043018, 1339.7024433800977, 0.0, 0.0, 28.500000000000068, 2212.8193565077381, 0.00080827346263561133, 0.0, 0.0, 1.5000000000000004, 2212.8201647812007, 20.0, 1.0913936421275139e-11, -6.7501559897209518e-14, 1.4210854715202004e-14], 0.0)", 
+      "id": "T19", 
+      "pass": true
+    }, 
+    {
+      "expect": "Bounded 128-event capacity with explicit overflow and no hidden wrap", 
+      "actual": "(128.0, True)", 
+      "id": "T20", 
+      "pass": true
+    }
+  ], 
+  "planned": 46, 
+  "executed": 46
+}

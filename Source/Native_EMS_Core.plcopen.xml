@@ -1,0 +1,2322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-26T08:35:45.4600884" />
+  <contentHeader name="Virtual_Smart_Microgrid_EMS.project" modificationDateTime="2026-12-26T08:35:29.2509842">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="ST_EMSSample">
+        <baseType>
+          <struct>
+            <variable name="iMinute">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rPV">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rWind">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDiesel">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rImport">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rExport">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCharge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDischarge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rSOC">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDemand">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rServed">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rUnserved">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCurtail">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDump">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rBalance">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="iAlarm">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_EMSSample :
+STRUCT
+    iMinute : INT;
+    rPV,rWind,rDiesel,rImport,rExport,rCharge,rDischarge,rSOC,rDemand,rServed,rUnserved,rCurtail,rDump,rBalance : LREAL;
+    iAlarm : INT;
+END_STRUCT
+END_TYPE
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_EMSEvent">
+        <baseType>
+          <struct>
+            <variable name="iMinute">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iCode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="dwFaultMask">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_EMSEvent :
+STRUCT
+    iMinute : INT;
+    iCode : INT;
+    dwFaultMask : DWORD;
+END_STRUCT
+END_TYPE
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="FB_PV" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="rG">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rT">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xAvailable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PV
+VAR_INPUT
+    rG,rT : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rPower">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xInvalid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PV
+VAR_INPUT
+    rG,rT : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">xInvalid := NOT ((rG &gt;= 0.0) AND (rG &lt;= 1200.0) AND (rT &gt;= -40.0) AND (rT &lt;= 100.0));
+rPower := 0.0;
+IF xAvailable AND NOT xInvalid THEN
+    rPower := MIN(55.0,MAX(0.0,0.96*60.0*rG/1000.0*(1.0-0.004*(rT-25.0))));
+END_IF;
+
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PV
+VAR_INPUT
+    rG,rT : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_Wind" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="rSpeed">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xAvailable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wind
+VAR_INPUT
+    rSpeed : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rPower">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xInvalid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wind
+VAR_INPUT
+    rSpeed : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">xInvalid := NOT ((rSpeed &gt;= 0.0) AND (rSpeed &lt;= 60.0));
+rPower := 0.0;
+IF xAvailable AND NOT xInvalid THEN
+    IF (rSpeed &gt;= 12.0) AND (rSpeed &lt; 25.0) THEN
+        rPower := 50.0;
+    ELSIF (rSpeed &gt;= 3.0) AND (rSpeed &lt; 12.0) THEN
+        rPower := 50.0*(rSpeed*rSpeed*rSpeed-27.0)/1701.0;
+    END_IF;
+END_IF;
+
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wind
+VAR_INPUT
+    rSpeed : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rPower : LREAL;
+    xInvalid : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_Battery" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="rE">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDt">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rRequestCharge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rRequestDischarge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xAvailable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Battery
+VAR_INPUT
+    rE,rDt,rRequestCharge,rRequestDischarge : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rCharge,rDischarge,rNext,rLoss,rCapCharge,rCapDischarge : LREAL;
+    xConflict,xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rCharge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDischarge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rNext">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rLoss">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCapCharge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCapDischarge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xConflict">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xInvalid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Battery
+VAR_INPUT
+    rE,rDt,rRequestCharge,rRequestDischarge : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rCharge,rDischarge,rNext,rLoss,rCapCharge,rCapDischarge : LREAL;
+    xConflict,xInvalid : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">rCharge := 0.0; rDischarge := 0.0; rLoss := 0.0;
+rCapCharge := 0.0; rCapDischarge := 0.0;
+rNext := rE;
+xConflict := (rRequestCharge &gt; 0.0) AND (rRequestDischarge &gt; 0.0);
+xInvalid := (rE &lt; 20.0) OR (rE &gt; 90.0) OR (rDt &lt;= 0.0) OR (rDt &gt; 1.0) OR (rRequestCharge &lt; 0.0) OR (rRequestDischarge &lt; 0.0);
+IF xAvailable AND NOT xInvalid THEN
+    rCapCharge := MIN(40.0,MAX(0.0,(90.0-rE)/(0.95*rDt)));
+    rCapDischarge := MIN(40.0,MAX(0.0,(rE-20.0)*0.95/rDt));
+    IF NOT xConflict THEN
+        rCharge := MIN(rCapCharge,rRequestCharge);
+        rDischarge := MIN(rCapDischarge,rRequestDischarge);
+        rNext := rE + (rCharge*0.95-rDischarge/0.95)*rDt;
+        (* Numerical tolerance only, cap was enforced before energy integration. *)
+        rNext := LIMIT(20.0,rNext,90.0);
+        rLoss := ((1.0-0.95)*rCharge+(1.0/0.95-1.0)*rDischarge)*rDt;
+    END_IF;
+END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Battery
+VAR_INPUT
+    rE,rDt,rRequestCharge,rRequestDischarge : LREAL;
+    xAvailable : BOOL;
+END_VAR
+VAR_OUTPUT
+    rCharge,rDischarge,rNext,rLoss,rCapCharge,rCapDischarge : LREAL;
+    xConflict,xInvalid : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_Diesel" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xAvailable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rRequest">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Diesel
+VAR_INPUT
+    xReset, xAvailable : BOOL;
+    rRequest : LREAL;
+END_VAR
+VAR_OUTPUT
+    rActual,rTarget : LREAL;
+    iState : INT; (* 0 OFF, 1 modeled start delay, 2 RUN/ramp *)
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rActual">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rTarget">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="iState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0 OFF, 1 modeled start delay, 2 RUN/ramp </xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Diesel
+VAR_INPUT
+    xReset, xAvailable : BOOL;
+    rRequest : LREAL;
+END_VAR
+VAR_OUTPUT
+    rActual,rTarget : LREAL;
+    iState : INT; (* 0 OFF, 1 modeled start delay, 2 RUN/ramp *)
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">rTarget := LIMIT(0.0,rRequest,80.0);
+IF xReset OR NOT xAvailable THEN
+    rActual := 0.0; iState := 0;
+ELSE
+    CASE iState OF
+    0:
+        rActual := 0.0;
+        IF rTarget &gt; 0.001 THEN iState := 1; END_IF;
+    1:
+        IF rTarget &gt; 0.001 THEN
+            iState := 2; rActual := MIN(10.0,rTarget);
+        ELSE
+            iState := 0; rActual := 0.0;
+        END_IF;
+    2:
+        rActual := MAX(0.0,rActual + LIMIT(-10.0,rTarget-rActual,10.0));
+        IF (rActual &lt; 0.001) AND (rTarget &lt; 0.001) THEN rActual:=0.0; iState:=0; END_IF;
+    ELSE
+        rActual := 0.0; iState := 0;
+    END_CASE;
+END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Diesel
+VAR_INPUT
+    xReset, xAvailable : BOOL;
+    rRequest : LREAL;
+END_VAR
+VAR_OUTPUT
+    rActual,rTarget : LREAL;
+    iState : INT; (* 0 OFF, 1 modeled start delay, 2 RUN/ramp *)
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_VirtualPI" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xEnable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rDist">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rTau">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rGain">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rKP">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rTN">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_VirtualPI
+VAR_INPUT
+    xEnable,xReset : BOOL;
+    rDist,rTau,rGain,rKP,rTN : LREAL;
+END_VAR
+VAR_OUTPUT
+    rDelta,rCorrection,rIntegral : LREAL;
+    xLimited,xInvalid : BOOL;
+END_VAR
+VAR
+    rErr,rCandidate,rRaw : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rDelta">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCorrection">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rIntegral">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="xLimited">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xInvalid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_VirtualPI
+VAR_INPUT
+    xEnable,xReset : BOOL;
+    rDist,rTau,rGain,rKP,rTN : LREAL;
+END_VAR
+VAR_OUTPUT
+    rDelta,rCorrection,rIntegral : LREAL;
+    xLimited,xInvalid : BOOL;
+END_VAR
+VAR
+    rErr,rCandidate,rRaw : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+          <localVars>
+            <variable name="rErr">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCandidate">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rRaw">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_VirtualPI
+VAR_INPUT
+    xEnable,xReset : BOOL;
+    rDist,rTau,rGain,rKP,rTN : LREAL;
+END_VAR
+VAR_OUTPUT
+    rDelta,rCorrection,rIntegral : LREAL;
+    xLimited,xInvalid : BOOL;
+END_VAR
+VAR
+    rErr,rCandidate,rRaw : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">xInvalid := (rTau &lt; 0.1) OR (rTN &lt;= 0.0) OR (rKP &lt; 0.0) OR (ABS(rDist)&gt;3.0);
+IF xReset OR NOT xEnable OR xInvalid THEN
+    rDelta := 0.0; rCorrection := 0.0; rIntegral := 0.0; xLimited := FALSE;
+ELSE
+    rErr := -rDelta;
+    rCandidate := rIntegral + (rKP/rTN)*0.1*rErr;
+    rRaw := rKP*rErr+rCandidate;
+    IF ((rRaw&lt;=1.0) AND (rRaw&gt;=-1.0)) OR ((rRaw&gt;1.0) AND (rErr&lt;0.0)) OR ((rRaw &lt; -1.0) AND (rErr&gt;0.0)) THEN
+        rIntegral := rCandidate;
+    END_IF;
+    rRaw := rKP*rErr+rIntegral;
+    rCorrection := LIMIT(-1.0,rRaw,1.0);
+    xLimited := ABS(rRaw)&gt;=1.0;
+    rDelta := rDelta + (0.1/rTau)*(-rDelta+rGain*(rCorrection-rDist));
+END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_VirtualPI
+VAR_INPUT
+    xEnable,xReset : BOOL;
+    rDist,rTau,rGain,rKP,rTN : LREAL;
+END_VAR
+VAR_OUTPUT
+    rDelta,rCorrection,rIntegral : LREAL;
+    xLimited,xInvalid : BOOL;
+END_VAR
+VAR
+    rErr,rCandidate,rRaw : LREAL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_Dispatch" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xBAT">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xDiesel">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xGrid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rPVIn">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rWindIn">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCrit">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rPriority">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rFlex">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rE">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Dispatch
+VAR_INPUT
+    xReset,xBAT,xDiesel,xGrid : BOOL;
+    rPVIn,rWindIn,rCrit,rPriority,rFlex,rE : LREAL;
+END_VAR
+VAR_OUTPUT
+    rPVUsed,rWindUsed,rDieselActual,rDieselTarget,rImport,rExport,rCharge,rDischarge,rNextE,rLoss : LREAL;
+    rServedCrit,rServedPriority,rServedFlex,rServed,rUnserved,rUnservedCrit,rCurtail,rDump,rBalance : LREAL;
+    iDieselState : INT;
+END_VAR
+VAR
+    bat : FB_Battery;
+    diesel : FB_Diesel;
+    rDemand,rRenew,rDef,rTotal,rSurplus,rRemaining,rCapD,rGridCap,rCurPV,rCurWind : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rPVUsed">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rWindUsed">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDieselActual">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDieselTarget">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rImport">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rExport">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCharge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDischarge">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rNextE">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rLoss">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rServedCrit">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rServedPriority">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rServedFlex">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rServed">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rUnserved">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rUnservedCrit">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCurtail">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDump">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rBalance">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="iDieselState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Dispatch
+VAR_INPUT
+    xReset,xBAT,xDiesel,xGrid : BOOL;
+    rPVIn,rWindIn,rCrit,rPriority,rFlex,rE : LREAL;
+END_VAR
+VAR_OUTPUT
+    rPVUsed,rWindUsed,rDieselActual,rDieselTarget,rImport,rExport,rCharge,rDischarge,rNextE,rLoss : LREAL;
+    rServedCrit,rServedPriority,rServedFlex,rServed,rUnserved,rUnservedCrit,rCurtail,rDump,rBalance : LREAL;
+    iDieselState : INT;
+END_VAR
+VAR
+    bat : FB_Battery;
+    diesel : FB_Diesel;
+    rDemand,rRenew,rDef,rTotal,rSurplus,rRemaining,rCapD,rGridCap,rCurPV,rCurWind : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+          <localVars>
+            <variable name="bat">
+              <type>
+                <derived name="FB_Battery" />
+              </type>
+            </variable>
+            <variable name="diesel">
+              <type>
+                <derived name="FB_Diesel" />
+              </type>
+            </variable>
+            <variable name="rDemand">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rRenew">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rDef">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rTotal">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rSurplus">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rRemaining">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCapD">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rGridCap">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCurPV">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCurWind">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Dispatch
+VAR_INPUT
+    xReset,xBAT,xDiesel,xGrid : BOOL;
+    rPVIn,rWindIn,rCrit,rPriority,rFlex,rE : LREAL;
+END_VAR
+VAR_OUTPUT
+    rPVUsed,rWindUsed,rDieselActual,rDieselTarget,rImport,rExport,rCharge,rDischarge,rNextE,rLoss : LREAL;
+    rServedCrit,rServedPriority,rServedFlex,rServed,rUnserved,rUnservedCrit,rCurtail,rDump,rBalance : LREAL;
+    iDieselState : INT;
+END_VAR
+VAR
+    bat : FB_Battery;
+    diesel : FB_Diesel;
+    rDemand,rRenew,rDef,rTotal,rSurplus,rRemaining,rCapD,rGridCap,rCurPV,rCurWind : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">rDemand := rCrit+rPriority+rFlex;
+rRenew := rPVIn+rWindIn;
+rGridCap := 0.0;
+IF xGrid THEN rGridCap := 100.0; END_IF;
+(* Read physically constrained discharge capacity before generator request. *)
+bat(rE:=rE,rDt:=1.0/60.0,rRequestCharge:=0.0,rRequestDischarge:=0.0,xAvailable:=xBAT);
+rCapD := bat.rCapDischarge;
+rDieselTarget := MAX(0.0,rDemand-rRenew-rCapD-rGridCap);
+diesel(xReset:=xReset,xAvailable:=xDiesel,rRequest:=rDieselTarget);
+rDieselActual := diesel.rActual; iDieselState:=diesel.iState;
+rDieselTarget := diesel.rTarget;
+rImport:=0.0; rExport:=0.0; rCharge:=0.0; rDischarge:=0.0; rCurtail:=0.0; rDump:=0.0;
+rTotal := rRenew+rDieselActual;
+IF rTotal &lt; rDemand THEN
+    rDef := rDemand-rTotal;
+    bat(rE:=rE,rDt:=1.0/60.0,rRequestCharge:=0.0,rRequestDischarge:=rDef,xAvailable:=xBAT);
+    rDischarge:=bat.rDischarge;
+    rImport:=MIN(rGridCap,MAX(0.0,rDef-rDischarge));
+    rTotal:=rTotal+rDischarge+rImport;
+ELSE
+    rSurplus := rTotal-rDemand;
+    bat(rE:=rE,rDt:=1.0/60.0,rRequestCharge:=rSurplus,rRequestDischarge:=0.0,xAvailable:=xBAT);
+    rCharge:=bat.rCharge;
+    rSurplus:=MAX(0.0,rSurplus-rCharge);
+    IF xGrid THEN rExport:=MIN(50.0,rSurplus); END_IF;
+    rSurplus:=MAX(0.0,rSurplus-rExport);
+    rCurtail:=MIN(rRenew,rSurplus);
+    rDump:=MAX(0.0,rSurplus-rCurtail);
+END_IF;
+rNextE:=bat.rNext; rLoss:=bat.rLoss;
+(* Curtail wind first, then PV. Explicit renewable curtailment separate from diesel spill. *)
+rCurWind:=MIN(rWindIn,rCurtail); rCurPV:=rCurtail-rCurWind;
+rPVUsed:=rPVIn-rCurPV; rWindUsed:=rWindIn-rCurWind;
+rRemaining:=MAX(0.0,rPVUsed+rWindUsed+rDieselActual+rImport+rDischarge-rCharge-rExport-rDump);
+rServedCrit:=MIN(rCrit,rRemaining); rRemaining:=rRemaining-rServedCrit;
+rServedPriority:=MIN(rPriority,rRemaining); rRemaining:=rRemaining-rServedPriority;
+rServedFlex:=MIN(rFlex,rRemaining);
+rServed:=rServedCrit+rServedPriority+rServedFlex;
+rUnserved:=MAX(0.0,rDemand-rServed);
+rUnservedCrit:=MAX(0.0,rCrit-rServedCrit);
+rBalance:=rPVUsed+rWindUsed+rDieselActual+rImport+rDischarge-rServed-rCharge-rExport-rDump;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Dispatch
+VAR_INPUT
+    xReset,xBAT,xDiesel,xGrid : BOOL;
+    rPVIn,rWindIn,rCrit,rPriority,rFlex,rE : LREAL;
+END_VAR
+VAR_OUTPUT
+    rPVUsed,rWindUsed,rDieselActual,rDieselTarget,rImport,rExport,rCharge,rDischarge,rNextE,rLoss : LREAL;
+    rServedCrit,rServedPriority,rServedFlex,rServed,rUnserved,rUnservedCrit,rCurtail,rDump,rBalance : LREAL;
+    iDieselState : INT;
+END_VAR
+VAR
+    bat : FB_Battery;
+    diesel : FB_Diesel;
+    rDemand,rRenew,rDef,rTotal,rSurplus,rRemaining,rCapD,rGridCap,rCurPV,rCurWind : LREAL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_EMS" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="pv">
+              <type>
+                <derived name="FB_PV" />
+              </type>
+            </variable>
+            <variable name="wt">
+              <type>
+                <derived name="FB_Wind" />
+              </type>
+            </variable>
+            <variable name="disp">
+              <type>
+                <derived name="FB_Dispatch" />
+              </type>
+            </variable>
+            <variable name="piF">
+              <type>
+                <derived name="FB_VirtualPI" />
+              </type>
+            </variable>
+            <variable name="piV">
+              <type>
+                <derived name="FB_VirtualPI" />
+              </type>
+            </variable>
+            <variable name="oldStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="oldStep">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="oldReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="oldDynReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="riseStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="riseStep">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="riseReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="riseDynReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTick">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="iLastCode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="dwOldMask">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="rG">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rT">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rWindInput">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCd">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rPd">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rFd">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rLight">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rCloud">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rAvail">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="k">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="cDt">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.016666666666666666" />
+              </initialValue>
+            </variable>
+            <variable name="PI_CONST">
+              <type>
+                <LREAL />
+              </type>
+              <initialValue>
+                <simpleValue value="3.1415926535897931" />
+              </initialValue>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_EMS
+VAR
+    pv : FB_PV;
+    wt : FB_Wind;
+    disp : FB_Dispatch;
+    piF,piV : FB_VirtualPI;
+    oldStart,oldStep,oldReset,oldDynReset : BOOL;
+    riseStart,riseStep,riseReset,riseDynReset,xTick : BOOL;
+    iLastCode : INT;
+    dwOldMask : DWORD;
+    rG,rT,rWindInput,rCd,rPd,rFd,rLight,rCloud,rAvail : LREAL;
+    k : INT;
+    cDt : LREAL := 0.0166666666666666667;
+    PI_CONST : LREAL := 3.14159265358979323846;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">riseStart:=GVL_EMS.xStart AND NOT oldStart;
+riseStep:=GVL_EMS.xStep AND NOT oldStep;
+riseReset:=GVL_EMS.xReset AND NOT oldReset;
+riseDynReset:=GVL_EMS.xDynamicReset AND NOT oldDynReset;
+oldStart:=GVL_EMS.xStart; oldStep:=GVL_EMS.xStep; oldReset:=GVL_EMS.xReset; oldDynReset:=GVL_EMS.xDynamicReset;
+xTick:=FALSE;
+IF riseReset THEN
+    GVL_EMS.xRunning:=FALSE; GVL_EMS.xPaused:=FALSE; GVL_EMS.xComplete:=FALSE; GVL_EMS.xHistoryFull:=FALSE;
+    GVL_EMS.xDynamicEnable:=FALSE; GVL_EMS.xDynamicInvalid:=FALSE;
+    GVL_EMS.iMinute:=0; GVL_EMS.iSampleCount:=0; GVL_EMS.iEventCount:=0; GVL_EMS.iAlarmEvents:=0; GVL_EMS.iAlarmCode:=0; GVL_EMS.iLastAlarm:=0;
+    iLastCode:=0; dwOldMask:=0; GVL_EMS.iFaultMask:=0; GVL_EMS.xEventOverflow:=FALSE;
+    GVL_EMS.rSOC:=50.0; GVL_EMS.rBatteryE:=50.0; GVL_EMS.rHour:=0.0;
+    GVL_EMS.rPV:=0.0; GVL_EMS.rWind:=0.0; GVL_EMS.rDiesel:=0.0; GVL_EMS.rDieselTarget:=0.0;
+    GVL_EMS.rImport:=0.0; GVL_EMS.rExport:=0.0; GVL_EMS.rCharge:=0.0; GVL_EMS.rDischarge:=0.0;
+    GVL_EMS.rDemand:=0.0; GVL_EMS.rServed:=0.0; GVL_EMS.rUnserved:=0.0; GVL_EMS.rServedCrit:=0.0; GVL_EMS.rServedPriority:=0.0; GVL_EMS.rServedFlex:=0.0; GVL_EMS.rUnservedCrit:=0.0;
+    GVL_EMS.rCurtail:=0.0; GVL_EMS.rDump:=0.0; GVL_EMS.rBalance:=0.0; GVL_EMS.rMaxResidual:=0.0;
+    GVL_EMS.rEnergyPV:=0.0; GVL_EMS.rEnergyWind:=0.0; GVL_EMS.rEnergyDiesel:=0.0; GVL_EMS.rEnergyImport:=0.0; GVL_EMS.rEnergyExport:=0.0;
+    GVL_EMS.rEnergyCharge:=0.0; GVL_EMS.rEnergyDischarge:=0.0; GVL_EMS.rEnergyServed:=0.0; GVL_EMS.rEnergyUnserved:=0.0; GVL_EMS.rEnergyUnservedCrit:=0.0;
+    GVL_EMS.rEnergyCurtail:=0.0; GVL_EMS.rEnergyDump:=0.0; GVL_EMS.rEnergyLoss:=0.0; GVL_EMS.rEnergyDemand:=0.0;
+    GVL_EMS.rEnergyBalance:=0.0; GVL_EMS.rBatteryBalance:=0.0; GVL_EMS.rServicePct:=0.0; GVL_EMS.rRenewUtil:=0.0;
+    GVL_EMS.xInvalid:=FALSE; GVL_EMS.xUnderServed:=FALSE; GVL_EMS.xCriticalShort:=FALSE; GVL_EMS.xCurtail:=FALSE; GVL_EMS.xBalanceAlarm:=FALSE;
+    GVL_EMS.iDynSamples:=0;
+    disp(xReset:=TRUE,xBAT:=FALSE,xDiesel:=FALSE,xGrid:=FALSE,rPVIn:=0.0,rWindIn:=0.0,rCrit:=0.0,rPriority:=0.0,rFlex:=0.0,rE:=50.0);
+ELSIF GVL_EMS.xStop THEN
+    GVL_EMS.xRunning:=FALSE; GVL_EMS.xDynamicEnable:=FALSE;
+ELSIF riseStart AND NOT GVL_EMS.xComplete THEN
+    GVL_EMS.xRunning:=TRUE;
+END_IF;
+GVL_EMS.xPaused:=GVL_EMS.xPause AND GVL_EMS.xRunning;
+IF NOT GVL_EMS.xStop AND NOT riseReset AND NOT GVL_EMS.xComplete THEN
+    xTick:=(GVL_EMS.xRunning AND NOT GVL_EMS.xPause) OR (riseStep AND (NOT GVL_EMS.xRunning OR GVL_EMS.xPause));
+END_IF;
+GVL_EMS.xPVAvailable:=NOT GVL_EMS.xPVFault;
+GVL_EMS.xWindAvailable:=NOT GVL_EMS.xWindFault;
+GVL_EMS.xBESSAvailable:=NOT GVL_EMS.xBESSFault;
+GVL_EMS.xDieselAvailable:=NOT GVL_EMS.xDieselFault;
+GVL_EMS.xGridAvailable:=NOT GVL_EMS.xGridFault AND NOT GVL_EMS.xIsland;
+IF xTick THEN
+    IF GVL_EMS.iSampleCount&gt;=1440 THEN
+        GVL_EMS.xComplete:=TRUE; GVL_EMS.xHistoryFull:=TRUE; GVL_EMS.xRunning:=FALSE;
+    ELSE
+        GVL_EMS.rHour:=INT_TO_LREAL(GVL_EMS.iMinute)/60.0;
+        IF GVL_EMS.xManualScenario THEN
+            rG:=GVL_EMS.rIrradiance; rT:=GVL_EMS.rCellTemp; rWindInput:=GVL_EMS.rWindSpeed;
+            rCd:=GVL_EMS.rCritDemand; rPd:=GVL_EMS.rPriorityDemand; rFd:=GVL_EMS.rFlexDemand;
+        ELSE
+            rLight:=MAX(0.0,SIN(PI_CONST*(GVL_EMS.rHour-6.0)/12.0));
+            rCloud:=0.88+0.12*SIN(PI_CONST*GVL_EMS.rHour/4.0);
+            rG:=1000.0*rLight*rCloud; rT:=25.0+20.0*rLight;
+            rWindInput:=8.0+3.0*SIN(PI_CONST*GVL_EMS.rHour/6.0);
+            rCd:=30.0; rPd:=25.0+10.0*rLight;
+            rFd:=15.0+35.0*rLight;
+            IF (GVL_EMS.rHour&gt;=17.0) AND (GVL_EMS.rHour&lt;20.0) THEN rFd:=65.0; rPd:=40.0; END_IF;
+        END_IF;
+        pv(rG:=rG,rT:=rT,xAvailable:=GVL_EMS.xPVAvailable);
+        wt(rSpeed:=rWindInput,xAvailable:=GVL_EMS.xWindAvailable);
+        GVL_EMS.xInvalid:=pv.xInvalid OR wt.xInvalid OR NOT ((rCd&gt;=0.0) AND (rCd&lt;=100.0) AND (rPd&gt;=0.0) AND (rPd&lt;=100.0) AND (rFd&gt;=0.0) AND (rFd&lt;=100.0) AND (rCd+rPd+rFd&lt;=160.0));
+        (* Invalid scene halts energy clock and preserves previous valid ledger, not bogus zero-demand energy. *)
+        IF GVL_EMS.xInvalid THEN
+            GVL_EMS.xRunning:=FALSE; GVL_EMS.iAlarmCode:=10;
+        ELSE
+            disp(xReset:=FALSE,xBAT:=GVL_EMS.xBESSAvailable,xDiesel:=GVL_EMS.xDieselAvailable,xGrid:=GVL_EMS.xGridAvailable,rPVIn:=pv.rPower,rWindIn:=wt.rPower,rCrit:=rCd,rPriority:=rPd,rFlex:=rFd,rE:=GVL_EMS.rBatteryE);
+            GVL_EMS.rPV:=disp.rPVUsed; GVL_EMS.rWind:=disp.rWindUsed; GVL_EMS.rDiesel:=disp.rDieselActual; GVL_EMS.rDieselTarget:=disp.rDieselTarget;
+            GVL_EMS.rImport:=disp.rImport; GVL_EMS.rExport:=disp.rExport; GVL_EMS.rCharge:=disp.rCharge; GVL_EMS.rDischarge:=disp.rDischarge;
+            GVL_EMS.rBatteryE:=disp.rNextE; GVL_EMS.rSOC:=GVL_EMS.rBatteryE;
+            GVL_EMS.rDemand:=rCd+rPd+rFd; GVL_EMS.rServed:=disp.rServed; GVL_EMS.rUnserved:=disp.rUnserved;
+            GVL_EMS.rServedCrit:=disp.rServedCrit; GVL_EMS.rServedPriority:=disp.rServedPriority; GVL_EMS.rServedFlex:=disp.rServedFlex; GVL_EMS.rUnservedCrit:=disp.rUnservedCrit;
+            GVL_EMS.rCurtail:=disp.rCurtail; GVL_EMS.rDump:=disp.rDump; GVL_EMS.rBalance:=disp.rBalance; GVL_EMS.rMaxResidual:=MAX(GVL_EMS.rMaxResidual,ABS(GVL_EMS.rBalance));
+            GVL_EMS.rEnergyPV:=GVL_EMS.rEnergyPV+GVL_EMS.rPV*cDt; GVL_EMS.rEnergyWind:=GVL_EMS.rEnergyWind+GVL_EMS.rWind*cDt; GVL_EMS.rEnergyDiesel:=GVL_EMS.rEnergyDiesel+GVL_EMS.rDiesel*cDt;
+            GVL_EMS.rEnergyImport:=GVL_EMS.rEnergyImport+GVL_EMS.rImport*cDt; GVL_EMS.rEnergyExport:=GVL_EMS.rEnergyExport+GVL_EMS.rExport*cDt; GVL_EMS.rEnergyCharge:=GVL_EMS.rEnergyCharge+GVL_EMS.rCharge*cDt;
+            GVL_EMS.rEnergyDischarge:=GVL_EMS.rEnergyDischarge+GVL_EMS.rDischarge*cDt; GVL_EMS.rEnergyServed:=GVL_EMS.rEnergyServed+GVL_EMS.rServed*cDt;
+            GVL_EMS.rEnergyUnserved:=GVL_EMS.rEnergyUnserved+GVL_EMS.rUnserved*cDt; GVL_EMS.rEnergyUnservedCrit:=GVL_EMS.rEnergyUnservedCrit+GVL_EMS.rUnservedCrit*cDt;
+            GVL_EMS.rEnergyCurtail:=GVL_EMS.rEnergyCurtail+GVL_EMS.rCurtail*cDt; GVL_EMS.rEnergyDump:=GVL_EMS.rEnergyDump+GVL_EMS.rDump*cDt; GVL_EMS.rEnergyLoss:=GVL_EMS.rEnergyLoss+disp.rLoss;
+            GVL_EMS.rEnergyDemand:=GVL_EMS.rEnergyDemand+GVL_EMS.rDemand*cDt;
+            GVL_EMS.rEnergyBalance:=GVL_EMS.rEnergyPV+GVL_EMS.rEnergyWind+GVL_EMS.rEnergyDiesel+GVL_EMS.rEnergyImport+GVL_EMS.rEnergyDischarge-GVL_EMS.rEnergyServed-GVL_EMS.rEnergyCharge-GVL_EMS.rEnergyExport-GVL_EMS.rEnergyDump;
+            GVL_EMS.rBatteryBalance:=50.0+GVL_EMS.rEnergyCharge-GVL_EMS.rEnergyDischarge-GVL_EMS.rEnergyLoss-GVL_EMS.rBatteryE;
+            IF GVL_EMS.rEnergyDemand&gt;0.001 THEN GVL_EMS.rServicePct:=100.0*GVL_EMS.rEnergyServed/GVL_EMS.rEnergyDemand; END_IF;
+            rAvail:=GVL_EMS.rEnergyPV+GVL_EMS.rEnergyWind+GVL_EMS.rEnergyCurtail;
+            IF rAvail&gt;0.001 THEN GVL_EMS.rRenewUtil:=100.0*(GVL_EMS.rEnergyPV+GVL_EMS.rEnergyWind)/rAvail; ELSE GVL_EMS.rRenewUtil:=0.0; END_IF;
+            GVL_EMS.xUnderServed:=GVL_EMS.rUnserved&gt;0.001; GVL_EMS.xCriticalShort:=GVL_EMS.rUnservedCrit&gt;0.001; GVL_EMS.xCurtail:=GVL_EMS.rCurtail&gt;0.001;
+            GVL_EMS.xBalanceAlarm:=(ABS(GVL_EMS.rBalance)&gt;0.001) OR (ABS(GVL_EMS.rEnergyBalance)&gt;0.001) OR (ABS(GVL_EMS.rBatteryBalance)&gt;0.001);
+            GVL_EMS.iAlarmCode:=0;
+            IF GVL_EMS.xBalanceAlarm THEN GVL_EMS.iAlarmCode:=90;
+            ELSIF GVL_EMS.xCriticalShort THEN GVL_EMS.iAlarmCode:=30;
+            ELSIF GVL_EMS.xUnderServed THEN GVL_EMS.iAlarmCode:=20;
+            ELSIF GVL_EMS.xCurtail THEN GVL_EMS.iAlarmCode:=40;
+            END_IF;
+            k:=GVL_EMS.iSampleCount;
+            GVL_EMS.aHistory[k].iMinute:=GVL_EMS.iMinute;
+            GVL_EMS.aHistory[k].rPV:=GVL_EMS.rPV; GVL_EMS.aHistory[k].rWind:=GVL_EMS.rWind; GVL_EMS.aHistory[k].rDiesel:=GVL_EMS.rDiesel;
+            GVL_EMS.aHistory[k].rImport:=GVL_EMS.rImport; GVL_EMS.aHistory[k].rExport:=GVL_EMS.rExport; GVL_EMS.aHistory[k].rCharge:=GVL_EMS.rCharge; GVL_EMS.aHistory[k].rDischarge:=GVL_EMS.rDischarge;
+            GVL_EMS.aHistory[k].rSOC:=GVL_EMS.rSOC; GVL_EMS.aHistory[k].rDemand:=GVL_EMS.rDemand; GVL_EMS.aHistory[k].rServed:=GVL_EMS.rServed; GVL_EMS.aHistory[k].rUnserved:=GVL_EMS.rUnserved;
+            GVL_EMS.aHistory[k].rCurtail:=GVL_EMS.rCurtail; GVL_EMS.aHistory[k].rDump:=GVL_EMS.rDump; GVL_EMS.aHistory[k].rBalance:=GVL_EMS.rBalance;
+            GVL_EMS.aHistory[k].iAlarm:=GVL_EMS.iAlarmCode;
+            GVL_EMS.iSampleCount:=GVL_EMS.iSampleCount+1; GVL_EMS.iMinute:=GVL_EMS.iMinute+1;
+            IF GVL_EMS.iSampleCount=1440 THEN GVL_EMS.xComplete:=TRUE; GVL_EMS.xHistoryFull:=TRUE; GVL_EMS.xRunning:=FALSE; END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+(* Bounded source event history records both state changes and active fault combinations. *)
+GVL_EMS.iFaultMask:=0;
+IF GVL_EMS.xPVFault THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#1; END_IF;
+IF GVL_EMS.xWindFault THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#2; END_IF;
+IF GVL_EMS.xBESSFault THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#4; END_IF;
+IF GVL_EMS.xDieselFault THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#8; END_IF;
+IF GVL_EMS.xGridFault THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#16; END_IF;
+IF GVL_EMS.xIsland THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#32; END_IF;
+IF GVL_EMS.xDynamicInvalid THEN GVL_EMS.iFaultMask:=GVL_EMS.iFaultMask OR DWORD#64; END_IF;
+IF NOT riseReset AND ((GVL_EMS.iAlarmCode&lt;&gt;iLastCode) OR (GVL_EMS.iFaultMask&lt;&gt;dwOldMask)) THEN
+    IF GVL_EMS.iEventCount&lt;128 THEN
+        GVL_EMS.aEvents[GVL_EMS.iEventCount].iMinute:=GVL_EMS.iMinute;
+        GVL_EMS.aEvents[GVL_EMS.iEventCount].iCode:=GVL_EMS.iAlarmCode;
+        GVL_EMS.aEvents[GVL_EMS.iEventCount].dwFaultMask:=GVL_EMS.iFaultMask;
+        GVL_EMS.iEventCount:=GVL_EMS.iEventCount+1;
+    ELSE GVL_EMS.xEventOverflow:=TRUE;
+    END_IF;
+    IF GVL_EMS.iAlarmCode&lt;&gt;0 THEN GVL_EMS.iAlarmEvents:=GVL_EMS.iAlarmEvents+1; GVL_EMS.iLastAlarm:=GVL_EMS.iAlarmCode; END_IF;
+    iLastCode:=GVL_EMS.iAlarmCode; dwOldMask:=GVL_EMS.iFaultMask;
+END_IF;
+(* Separate fixed-step numerical trial, not physical frequency/voltage or real grid synchronization. *)
+IF riseReset OR riseDynReset THEN
+    GVL_EMS.xDynamicInvalid:=FALSE; GVL_EMS.xDynamicEnable:=FALSE;
+ELSIF GVL_EMS.xDynamicEnable AND NOT ((ABS(GVL_EMS.rDistF)&lt;=3.0) AND (ABS(GVL_EMS.rDistV)&lt;=3.0)) THEN
+    GVL_EMS.xDynamicInvalid:=TRUE; GVL_EMS.xDynamicEnable:=FALSE;
+ELSIF GVL_EMS.xDynamicInvalid THEN
+    GVL_EMS.xDynamicEnable:=FALSE;
+END_IF;
+piF(xEnable:=GVL_EMS.xDynamicEnable AND NOT GVL_EMS.xStop,xReset:=riseReset OR riseDynReset,rDist:=GVL_EMS.rDistF,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0);
+piV(xEnable:=GVL_EMS.xDynamicEnable AND NOT GVL_EMS.xStop,xReset:=riseReset OR riseDynReset,rDist:=GVL_EMS.rDistV,rTau:=1.0,rGain:=0.1,rKP:=5.0,rTN:=1.0);
+GVL_EMS.rFreq:=50.0+piF.rDelta; GVL_EMS.rVolt:=1.0+piV.rDelta; GVL_EMS.rCorrectionF:=piF.rCorrection; GVL_EMS.rCorrectionV:=piV.rCorrection;
+GVL_EMS.rIntF:=piF.rIntegral; GVL_EMS.rIntV:=piV.rIntegral; GVL_EMS.xLimitF:=piF.xLimited; GVL_EMS.xLimitV:=piV.xLimited;
+IF riseReset OR riseDynReset OR NOT GVL_EMS.xDynamicEnable THEN GVL_EMS.iDynSamples:=0;
+ELSIF NOT GVL_EMS.xStop THEN GVL_EMS.iDynSamples:=GVL_EMS.iDynSamples+1; END_IF;
+
+
+
+(* Consume HMI one-shot requests; no automatic restart on STOP release. *)
+GVL_EMS.xStart:=FALSE; GVL_EMS.xStop:=FALSE; GVL_EMS.xReset:=FALSE; GVL_EMS.xStep:=FALSE; GVL_EMS.xDynamicReset:=FALSE;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_EMS
+VAR
+    pv : FB_PV;
+    wt : FB_Wind;
+    disp : FB_Dispatch;
+    piF,piV : FB_VirtualPI;
+    oldStart,oldStep,oldReset,oldDynReset : BOOL;
+    riseStart,riseStep,riseReset,riseDynReset,xTick : BOOL;
+    iLastCode : INT;
+    dwOldMask : DWORD;
+    rG,rT,rWindInput,rCd,rPd,rFd,rLight,rCloud,rAvail : LREAL;
+    k : INT;
+    cDt : LREAL := 0.0166666666666666667;
+    PI_CONST : LREAL := 3.14159265358979323846;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_EMSTests" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="pv">
+              <type>
+                <derived name="FB_PV" />
+              </type>
+            </variable>
+            <variable name="wt">
+              <type>
+                <derived name="FB_Wind" />
+              </type>
+            </variable>
+            <variable name="b">
+              <type>
+                <derived name="FB_Battery" />
+              </type>
+            </variable>
+            <variable name="d">
+              <type>
+                <derived name="FB_Diesel" />
+              </type>
+            </variable>
+            <variable name="dispatch">
+              <type>
+                <derived name="FB_Dispatch" />
+              </type>
+            </variable>
+            <variable name="pi">
+              <type>
+                <derived name="FB_VirtualPI" />
+              </type>
+            </variable>
+            <variable name="oldRun">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rMax">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rPrior">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="rOldIntegral">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_EMSTests
+VAR
+    pv : FB_PV;
+    wt : FB_Wind;
+    b : FB_Battery;
+    d : FB_Diesel;
+    dispatch : FB_Dispatch;
+    pi : FB_VirtualPI;
+    oldRun : BOOL;
+    i : INT;
+    rMax,rPrior,rOldIntegral : LREAL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF GVL_EMSTest.xRunUnitTests AND NOT oldRun THEN
+GVL_EMSTest.xUnitDone:=FALSE; GVL_EMSTest.iUnitPass:=0; GVL_EMSTest.iUnitFail:=0;
+pv(rG:=0.0,rT:=25.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[1]:=pv.rPower;
+GVL_EMSTest.aPass[1]:=ABS(pv.rPower)&lt;0.001;
+pv(rG:=800.0,rT:=45.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[2]:=pv.rPower;
+GVL_EMSTest.aPass[2]:=ABS(pv.rPower-42.3936)&lt;0.001;
+pv(rG:=1000.0,rT:=25.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[3]:=pv.rPower;
+GVL_EMSTest.aPass[3]:=ABS(pv.rPower-55.0)&lt;0.001;
+pv(rG:=1000.0,rT:=25.0,xAvailable:=FALSE);
+GVL_EMSTest.aObserved[4]:=pv.rPower;
+GVL_EMSTest.aPass[4]:=ABS(pv.rPower)&lt;0.001;
+wt(rSpeed:=2.9,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[5]:=wt.rPower;
+GVL_EMSTest.aPass[5]:=ABS(wt.rPower)&lt;0.001;
+wt(rSpeed:=8.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[6]:=wt.rPower;
+GVL_EMSTest.aPass[6]:=ABS(wt.rPower-(50.0*485.0/1701.0))&lt;0.001;
+wt(rSpeed:=12.0,xAvailable:=TRUE); rPrior:=wt.rPower; wt(rSpeed:=24.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[7]:=wt.rPower;
+GVL_EMSTest.aPass[7]:=(ABS(wt.rPower-50.0)&lt;0.001) AND (ABS(rPrior-50.0)&lt;0.001);
+wt(rSpeed:=25.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[8]:=wt.rPower;
+GVL_EMSTest.aPass[8]:=ABS(wt.rPower)&lt;0.001;
+pv(rG:=-1.0,rT:=25.0,xAvailable:=TRUE); wt(rSpeed:=-2.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[9]:=pv.rPower+wt.rPower;
+GVL_EMSTest.aPass[9]:=pv.xInvalid AND wt.xInvalid AND (ABS(pv.rPower+wt.rPower)&lt;0.001);
+b(rE:=50.0,rDt:=1.0,rRequestCharge:=10.0,rRequestDischarge:=0.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[10]:=b.rNext;
+GVL_EMSTest.aPass[10]:=(ABS(b.rNext-59.5)&lt;0.001) AND (ABS(b.rLoss-0.5)&lt;0.001);
+b(rE:=50.0,rDt:=1.0,rRequestCharge:=0.0,rRequestDischarge:=10.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[11]:=b.rNext;
+GVL_EMSTest.aPass[11]:=(ABS(b.rNext-39.473684)&lt;0.001) AND (ABS(b.rLoss-0.526316)&lt;0.001);
+b(rE:=89.9,rDt:=1.0/60.0,rRequestCharge:=40.0,rRequestDischarge:=0.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[12]:=b.rCharge;
+GVL_EMSTest.aPass[12]:=(ABS(b.rCharge-6.315789)&lt;0.001) AND (ABS(b.rNext-90.0)&lt;0.001);
+b(rE:=20.1,rDt:=1.0/60.0,rRequestCharge:=0.0,rRequestDischarge:=40.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[13]:=b.rDischarge;
+GVL_EMSTest.aPass[13]:=(ABS(b.rDischarge-5.7)&lt;0.001) AND (ABS(b.rNext-20.0)&lt;0.001);
+b(rE:=50.0,rDt:=1.0,rRequestCharge:=20.0,rRequestDischarge:=20.0,xAvailable:=TRUE);
+GVL_EMSTest.aObserved[14]:=b.rNext;
+GVL_EMSTest.aPass[14]:=b.xConflict AND (ABS(b.rNext-50.0)&lt;0.001) AND (ABS(b.rCharge+b.rDischarge)&lt;0.001);
+d(xReset:=TRUE,xAvailable:=TRUE,rRequest:=0.0); d(xReset:=FALSE,xAvailable:=TRUE,rRequest:=50.0);
+GVL_EMSTest.aObserved[15]:=d.rActual;
+GVL_EMSTest.aPass[15]:=(d.iState=1) AND (ABS(d.rActual)&lt;0.001);
+d(xReset:=FALSE,xAvailable:=TRUE,rRequest:=50.0); rPrior:=d.rActual; d(xReset:=FALSE,xAvailable:=TRUE,rRequest:=50.0);
+GVL_EMSTest.aObserved[16]:=d.rActual;
+GVL_EMSTest.aPass[16]:=(ABS(rPrior-10.0)&lt;0.001) AND (ABS(d.rActual-20.0)&lt;0.001);
+d(xReset:=FALSE,xAvailable:=FALSE,rRequest:=50.0);
+GVL_EMSTest.aObserved[17]:=d.rActual;
+GVL_EMSTest.aPass[17]:=(d.iState=0) AND (ABS(d.rActual)&lt;0.001);
+dispatch(xReset:=TRUE,xBAT:=TRUE,xDiesel:=FALSE,xGrid:=TRUE,rPVIn:=55.0,rWindIn:=50.0,rCrit:=0.0,rPriority:=0.0,rFlex:=0.0,rE:=50.0);
+GVL_EMSTest.aObserved[18]:=dispatch.rCurtail;
+GVL_EMSTest.aPass[18]:=(ABS(dispatch.rCharge-40.0)&lt;0.001) AND (ABS(dispatch.rExport-50.0)&lt;0.001) AND (ABS(dispatch.rCurtail-15.0)&lt;0.001) AND (ABS(dispatch.rBalance)&lt;0.001);
+dispatch(xReset:=TRUE,xBAT:=FALSE,xDiesel:=FALSE,xGrid:=FALSE,rPVIn:=40.0,rWindIn:=0.0,rCrit:=30.0,rPriority:=25.0,rFlex:=15.0,rE:=50.0);
+GVL_EMSTest.aObserved[19]:=dispatch.rUnserved;
+GVL_EMSTest.aPass[19]:=(ABS(dispatch.rServedCrit-30.0)&lt;0.001) AND (ABS(dispatch.rServedPriority-10.0)&lt;0.001) AND (ABS(dispatch.rServedFlex)&lt;0.001) AND (ABS(dispatch.rUnserved-30.0)&lt;0.001) AND (ABS(dispatch.rImport+dispatch.rExport)&lt;0.001);
+pi(xEnable:=TRUE,xReset:=TRUE,rDist:=0.0,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); FOR i:=1 TO 50 DO pi(xEnable:=TRUE,xReset:=FALSE,rDist:=0.0,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); END_FOR;
+GVL_EMSTest.aObserved[20]:=pi.rDelta;
+GVL_EMSTest.aPass[20]:=(ABS(pi.rDelta)&lt;0.001) AND (ABS(pi.rCorrection)&lt;0.001);
+rMax:=0.0; FOR i:=1 TO 600 DO pi(xEnable:=TRUE,xReset:=FALSE,rDist:=0.2,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); rMax:=MAX(rMax,ABS(pi.rDelta)); END_FOR;
+GVL_EMSTest.aObserved[21]:=pi.rDelta;
+GVL_EMSTest.aPass[21]:=(ABS(pi.rDelta)&lt;0.01) AND (rMax&gt;0.01) AND (rMax&lt;0.2) AND (ABS(pi.rCorrection-0.2)&lt;0.015);
+pi(xEnable:=TRUE,xReset:=TRUE,rDist:=0.0,rTau:=1.0,rGain:=0.1,rKP:=5.0,rTN:=1.0); FOR i:=1 TO 500 DO pi(xEnable:=TRUE,xReset:=FALSE,rDist:=0.2,rTau:=1.0,rGain:=0.1,rKP:=5.0,rTN:=1.0); END_FOR;
+GVL_EMSTest.aObserved[22]:=pi.rDelta;
+GVL_EMSTest.aPass[22]:=(ABS(pi.rDelta)&lt;0.001) AND (ABS(pi.rCorrection-0.2)&lt;0.015);
+pi(xEnable:=TRUE,xReset:=TRUE,rDist:=0.0,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); FOR i:=1 TO 500 DO pi(xEnable:=TRUE,xReset:=FALSE,rDist:=3.0,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); END_FOR; rOldIntegral:=pi.rIntegral; FOR i:=1 TO 200 DO pi(xEnable:=TRUE,xReset:=FALSE,rDist:=3.0,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0); END_FOR;
+GVL_EMSTest.aObserved[23]:=pi.rCorrection;
+GVL_EMSTest.aPass[23]:=pi.xLimited AND (ABS(pi.rCorrection-1.0)&lt;0.001) AND (ABS(pi.rIntegral-rOldIntegral)&lt;0.01);
+pi(xEnable:=FALSE,xReset:=FALSE,rDist:=0.2,rTau:=2.0,rGain:=1.0,rKP:=0.5,rTN:=2.0);
+GVL_EMSTest.aObserved[24]:=pi.rIntegral;
+GVL_EMSTest.aPass[24]:=(ABS(pi.rIntegral)&lt;0.001) AND (ABS(pi.rDelta)&lt;0.001) AND (ABS(pi.rCorrection)&lt;0.001);
+FOR i:=1 TO 24 DO
+  IF GVL_EMSTest.aPass[i] THEN GVL_EMSTest.iUnitPass:=GVL_EMSTest.iUnitPass+1;
+  ELSE GVL_EMSTest.iUnitFail:=GVL_EMSTest.iUnitFail+1; END_IF;
+END_FOR;
+GVL_EMSTest.xUnitDone:=TRUE;
+END_IF;
+oldRun:=GVL_EMSTest.xRunUnitTests;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_EMSTests
+VAR
+    pv : FB_PV;
+    wt : FB_Wind;
+    b : FB_Battery;
+    d : FB_Diesel;
+    dispatch : FB_Dispatch;
+    pi : FB_VirtualPI;
+    oldRun : BOOL;
+    i : INT;
+    rMax,rPrior,rOldIntegral : LREAL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="GVL_EMS">
+        <variable name="xStart">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands: native isolated software simulation only. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="xStop">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands: native isolated software simulation only. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="xReset">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands: native isolated software simulation only. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="xStep">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands: native isolated software simulation only. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="xPause">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands: native isolated software simulation only. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="xManualScenario">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xIsland">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xPVFault">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xWindFault">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xBESSFault">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xDieselFault">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xGridFault">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xDynamicEnable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xDynamicReset">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xDynamicInvalid">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="rIrradiance">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="800.0" />
+          </initialValue>
+        </variable>
+        <variable name="rCellTemp">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="45.0" />
+          </initialValue>
+        </variable>
+        <variable name="rWindSpeed">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="8.0" />
+          </initialValue>
+        </variable>
+        <variable name="rCritDemand">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="30.0" />
+          </initialValue>
+        </variable>
+        <variable name="rPriorityDemand">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="25.0" />
+          </initialValue>
+        </variable>
+        <variable name="rFlexDemand">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="15.0" />
+          </initialValue>
+        </variable>
+        <variable name="rDistF">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rDistV">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="xRunning">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xPaused">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xComplete">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xInvalid">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xHistoryFull">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xPVAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xWindAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xBESSAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xDieselAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xGridAvailable">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xUnderServed">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xCriticalShort">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xCurtail">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xBalanceAlarm">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xLimitF">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xLimitV">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="iMinute">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iAlarmCode">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iAlarmEvents">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iLastAlarm">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iEventCount">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iSampleCount">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iFaultMask">
+          <type>
+            <DWORD />
+          </type>
+        </variable>
+        <variable name="rHour">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rPV">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rWind">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rDiesel">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rDieselTarget">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rImport">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rExport">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rCharge">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rDischarge">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rSOC">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="50.0" />
+          </initialValue>
+        </variable>
+        <variable name="rBatteryE">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="50.0" />
+          </initialValue>
+        </variable>
+        <variable name="rDemand">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rServed">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rUnserved">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rServedCrit">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rServedPriority">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rServedFlex">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rUnservedCrit">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rCurtail">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rDump">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rBalance">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rMaxResidual">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyPV">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyWind">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyDiesel">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyImport">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyExport">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyCharge">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyDischarge">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyServed">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyUnserved">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyUnservedCrit">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyCurtail">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyDump">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyLoss">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyDemand">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rEnergyBalance">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rBatteryBalance">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rServicePct">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rRenewUtil">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rFreq">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="50.0" />
+          </initialValue>
+        </variable>
+        <variable name="rVolt">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="1.0" />
+          </initialValue>
+        </variable>
+        <variable name="rCorrectionF">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rCorrectionV">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rIntF">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="rIntV">
+          <type>
+            <LREAL />
+          </type>
+        </variable>
+        <variable name="iDynSamples">
+          <type>
+            <DINT />
+          </type>
+        </variable>
+        <variable name="aHistory">
+          <type>
+            <array>
+              <dimension lower="0" upper="1439" />
+              <baseType>
+                <derived name="ST_EMSSample" />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <variable name="aEvents">
+          <type>
+            <array>
+              <dimension lower="0" upper="127" />
+              <baseType>
+                <derived name="ST_EMSEvent" />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <variable name="xEventOverflow">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+VAR_GLOBAL
+    (* Operator commands: native isolated software simulation only. *)
+    xStart, xStop, xReset, xStep, xPause : BOOL;
+    xManualScenario : BOOL;
+    xIsland, xPVFault, xWindFault, xBESSFault, xDieselFault, xGridFault : BOOL;
+    xDynamicEnable, xDynamicReset, xDynamicInvalid : BOOL;
+    rIrradiance : LREAL := 800.0;
+    rCellTemp : LREAL := 45.0;
+    rWindSpeed : LREAL := 8.0;
+    rCritDemand : LREAL := 30.0;
+    rPriorityDemand : LREAL := 25.0;
+    rFlexDemand : LREAL := 15.0;
+    rDistF, rDistV : LREAL;
+    xRunning, xPaused, xComplete, xInvalid, xHistoryFull : BOOL;
+    xPVAvailable, xWindAvailable, xBESSAvailable, xDieselAvailable, xGridAvailable : BOOL;
+    xUnderServed, xCriticalShort, xCurtail, xBalanceAlarm, xLimitF, xLimitV : BOOL;
+    iMinute : INT;
+    iAlarmCode, iAlarmEvents, iLastAlarm, iEventCount : INT;
+    iSampleCount : INT;
+    iFaultMask : DWORD;
+    rHour : LREAL;
+    rPV, rWind, rDiesel, rDieselTarget, rImport, rExport, rCharge, rDischarge : LREAL;
+    rSOC : LREAL := 50.0;
+    rBatteryE : LREAL := 50.0;
+    rDemand, rServed, rUnserved, rServedCrit, rServedPriority, rServedFlex, rUnservedCrit : LREAL;
+    rCurtail, rDump, rBalance, rMaxResidual : LREAL;
+    rEnergyPV, rEnergyWind, rEnergyDiesel, rEnergyImport, rEnergyExport, rEnergyCharge, rEnergyDischarge : LREAL;
+    rEnergyServed, rEnergyUnserved, rEnergyUnservedCrit, rEnergyCurtail, rEnergyDump, rEnergyLoss, rEnergyDemand : LREAL;
+    rEnergyBalance, rBatteryBalance, rServicePct, rRenewUtil : LREAL;
+    rFreq : LREAL := 50.0;
+    rVolt : LREAL := 1.0;
+    rCorrectionF, rCorrectionV, rIntF, rIntV : LREAL;
+    iDynSamples : DINT;
+    aHistory : ARRAY[0..1439] OF ST_EMSSample;
+    aEvents : ARRAY[0..127] OF ST_EMSEvent;
+    xEventOverflow : BOOL;
+END_VAR
+
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="GVL_EMSTest">
+        <variable name="xRunUnitTests">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="xUnitDone">
+          <type>
+            <BOOL />
+          </type>
+        </variable>
+        <variable name="iUnitPass">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="iUnitFail">
+          <type>
+            <INT />
+          </type>
+        </variable>
+        <variable name="aPass">
+          <type>
+            <array>
+              <dimension lower="1" upper="24" />
+              <baseType>
+                <BOOL />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <variable name="aObserved">
+          <type>
+            <array>
+              <dimension lower="1" upper="24" />
+              <baseType>
+                <LREAL />
+              </baseType>
+            </array>
+          </type>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+VAR_GLOBAL
+    xRunUnitTests : BOOL;
+    xUnitDone : BOOL;
+    iUnitPass,iUnitFail : INT;
+    aPass : ARRAY[1..24] OF BOOL;
+    aObserved : ARRAY[1..24] OF LREAL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+  </addData>
+</project>

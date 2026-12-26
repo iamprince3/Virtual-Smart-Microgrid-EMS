@@ -1,0 +1,13 @@
+*.projectarchive
+*.zip
+*.opt
+*.bootinfo*
+*.compileinfo
+*.precompilecache
+*.bak
+*.log.tmp
+__pycache__/
+.env
+.env.*
+*.pem
+*.key

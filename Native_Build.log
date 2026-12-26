@@ -1,0 +1,67 @@
+Base device (4097, '0000 000a', '3.5.22.50')
+Target descriptor DeviceID(type=4097, Id='0000 000a', Version='3.5.22.50')
+Libraries Array[str](('#IoStandard', '#3SLicense', '#CAA Device Diagnosis', '#Standard', '#BreakpointLogging', '#System_VisuElems', '#System_VisuElemMeter', '#System_VisuElemsSpecialControls', '#System_VisuElemsWinControls', '#System_VisuElemTextEditor', '#System_VisuElemTrace', '#System_VisuNativeControl', '#System_VisuElemsAlarm', '#System_VisuElemCamDisplayer', '#System_VisuElem3DPath', '#System_VisuElemsDateTime', '#System_VisuElemXYChart', '#System_VisuInputs', '#AlarmManager', '#CmpDynamicText'))
+Removed copied template TRACE_System
+Removed copied template PLC_PRG
+Removed copied template PRG_Permissive
+Removed copied template FB_FaultLatch
+Removed copied template FB_StartStop
+Removed copied template GVL_Line
+Removed copied template alarm group
+Removed copied template alarm group
+Native ST object FB_PV
+Native ST object FB_Wind
+Native ST object FB_Battery
+Native ST object FB_Diesel
+Native ST object FB_VirtualPI
+Native ST object FB_Dispatch
+Native ST object PRG_EMS
+Native ST object PRG_EMSTests
+Native project core checkpoint saved; simulation mode asserted
+CORE CATEGORY Offline Help
+No Offline Help installed |  | None
+CORE CATEGORY Build
+------ Build started: Application: Device.Sim.Device.Application ------- |  | None
+Typify code... |  | None
+Compile complete -- 0 errors, 0 warnings |  | None
+CORE CATEGORY Additional code checks
+Additional code checks ... |  | None
+Additional code checks complete -- 0 errors |  | None
+Tap fallback toggle: release xStart by clicking again
+Tap fallback toggle: release xStop by clicking again
+Tap fallback toggle: release xReset by clicking again
+Tap fallback toggle: release xStep by clicking again
+Native HMI VISU_Main elements=58
+Native HMI VISU_Energy elements=28
+Tap fallback toggle: release xDynamicReset by clicking again
+Native HMI VISU_Quality elements=29
+Native HMI VISU_Scenario elements=40
+Native HMI VISU_Diagnostics elements=23
+Trace configuration limitation 'ScriptTraceObject' object has no attribute 'export_native'
+Native Alarm Manager configured with 13 actual PLC trigger expressions; live history UI not verified
+Native HMI export saved
+Native WebVisu object preserved from copied template, live browser not yet verified
+FINAL CATEGORY Offline Help
+No Offline Help installed |  | None
+FINAL CATEGORY Build
+------ Build started: Application: Device.Sim.Device.Application ------- |  | None
+Typify code... |  | None
+Cannot convert type 'Unknown type: 'Alm_AlarmConfiguration_Alarmgroup_IDs.ID_ALM_EMS'' to type 'AnyInt' | Alarm Configuration | None
+Ambiguous use of name 'Alm_AlarmConfiguration_Alarmgroup_IDs' | Alarm Configuration | None
+Related position | Alarm Configuration | None
+Identifier 'Alm_AlarmConfiguration_Alarmgroup_IDs' not defined | Alarm Configuration | None
+Cannot convert type 'Unknown type: 'Alm_AlarmConfiguration_Alarmgroup_IDs.ID_ALM_EMS'' to type 'USINT' | Alarm Configuration | None
+Ambiguous use of name 'Alm_AlarmConfiguration_Alarmgroup_IDs' | Alarm Configuration | None
+Identifier 'Alm_AlarmConfiguration_Alarmgroup_IDs' not defined | Alarm Configuration | None
+Compile complete -- 6 errors, 0 warnings |  | None
+FINAL CATEGORY Additional code checks
+Additional code checks ... |  | None
+Additional code checks complete -- 0 errors |  | None
+FINAL CATEGORY Export/Import
+Exporting object 'VISU_Main [Device: PLC Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_HMI_Actual.export' | VISU_Main | 
+Exporting object 'VISU_Energy [Device: PLC Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_HMI_Actual.export' | VISU_Energy | 
+Exporting object 'VISU_Quality [Device: PLC Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_HMI_Actual.export' | VISU_Quality | 
+Exporting object 'VISU_Scenario [Device: PLC Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_HMI_Actual.export' | VISU_Scenario | 
+Exporting object 'VISU_Diagnostics [Device: PLC Logic: Application]' to file 'D:\Project\Virtual_Smart_Microgrid_EMS\Source\Native_HMI_Actual.export' | VISU_Diagnostics | 
+FINAL BUILD RETURNED; READ COMPILER MESSAGES
+Project archive saved
