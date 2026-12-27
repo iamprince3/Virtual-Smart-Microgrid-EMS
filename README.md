@@ -74,3 +74,11 @@ Three genuine screenshots demonstrate the native FB_Battery editor, VISU_Main de
 - [33-second native telemetry replay](Documentation/Expanded/EMS_Actual_PLC_Telemetry_Replay_33s.mp4) uses an actual native CODESYS screenshot and the 1,440 recorded native sample rows; explicitly accelerated replay, not continuous live footage.
 - [Actual live native HMI screenshot](Screenshots/03_VISU_Main_Live_NATIVE.png), [actual native ST editor](Screenshots/01_Battery_FB_Native.png), and [offline native HMI editor](Screenshots/02_VISU_Main_Engineering_Design.png).
 - Public edition preserves exact checksummed source and evidence; CODESYS, IEC, third-party vendor libraries and documentation are governed by their own licenses. No vendor binaries are included.
+
+
+## Technical report and commissioning SOP (v1.0)
+
+- [15-page technical SOP PDF](Documentation/SOP_v1.0/EMS_Technical_Report_and_SOP_v1.0.pdf)
+- [GitHub Markdown SOP and Mermaid sequence](Documentation/SOP_v1.0/EMS_Technical_Report_and_SOP_v1.0.md)
+
+This new report consolidates the existing source, actual screenshots, engineering calculations, restore sequence, alarm handling, and historical 46/46 native tests. It does not repeat native runtime execution or claim physical commissioning. The original technical report, editable document, presentations, native artifacts, screenshots, and test evidence are retained unchanged.
