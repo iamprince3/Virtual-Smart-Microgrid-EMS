@@ -82,3 +82,9 @@ Three genuine screenshots demonstrate the native FB_Battery editor, VISU_Main de
 - [GitHub Markdown SOP and Mermaid sequence](Documentation/SOP_v1.0/EMS_Technical_Report_and_SOP_v1.0.md)
 
 This new report consolidates the existing source, actual screenshots, engineering calculations, restore sequence, alarm handling, and historical 46/46 native tests. It does not repeat native runtime execution or claim physical commissioning. The original technical report, editable document, presentations, native artifacts, screenshots, and test evidence are retained unchanged.
+
+## Professional portfolio report and presentation
+
+- **Virtual Smart Microgrid EMS**: [Professional report (9-page PDF)](Documentation/Professional/Virtual_Smart_Microgrid_EMS_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](Documentation/Professional/Virtual_Smart_Microgrid_EMS_Professional_Presentation.pptx)
+
+The concise professional edition uses original native CODESYS captures, engineering calculations, selected verified logic, historical test results, and documented implementation refinements. The PowerPoint includes standard fade slide transitions. Isolated simulation evidence only; the existing detailed commissioning documentation, screenshots, native sources and tests remain unchanged.
