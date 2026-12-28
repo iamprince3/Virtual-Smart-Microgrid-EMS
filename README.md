@@ -88,3 +88,11 @@ This new report consolidates the existing source, actual screenshots, engineerin
 - **Virtual Smart Microgrid EMS**: [Professional report (9-page PDF)](Documentation/Professional/Virtual_Smart_Microgrid_EMS_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](Documentation/Professional/Virtual_Smart_Microgrid_EMS_Professional_Presentation.pptx)
 
 The concise professional edition uses original native CODESYS captures, engineering calculations, selected verified logic, historical test results, and documented implementation refinements. The PowerPoint includes standard fade slide transitions. Isolated simulation evidence only; the existing detailed commissioning documentation, screenshots, native sources and tests remain unchanged.
+
+
+## Reproduction reference index
+
+Native archive/model; no grid connected, physical dispatch or certified control.
+
+- Tracked visual or source artifact: [Documentation/Actual_Native_24h_Analytics.png](https://github.com/iamprince3/Virtual-Smart-Microgrid-EMS/blob/843704748cb40aeb140f68b571fdcc12c9ce8880/Documentation/Actual_Native_24h_Analytics.png)
+- Tracked visual or source artifact: [Documentation/Actual_Native_PI_Analytics.png](https://github.com/iamprince3/Virtual-Smart-Microgrid-EMS/blob/843704748cb40aeb140f68b571fdcc12c9ce8880/Documentation/Actual_Native_PI_Analytics.png)
