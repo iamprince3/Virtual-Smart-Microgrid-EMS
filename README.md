@@ -3,6 +3,14 @@
 
 Independent IEC 61131-3 Structured Text software-only engineering simulation. Native CODESYS application with deterministic renewable energy models, battery energy/SOC limits, virtual diesel start/ramp, virtual grid import/export limits, priority allocation and separate model frequency/voltage PI trials.
 
+## Actual screenshot evidence
+
+Original native CODESYS online HMI screenshot during the isolated running model. At minute 8 it shows 44.39% SOC and 70 kW served. All inputs and ratings are synthetic; no physical plant or grid connection.
+
+[![Actual running native EMS control room — genuine screenshot](Screenshots/03_VISU_Main_Live_NATIVE.png)](Screenshots/03_VISU_Main_Live_NATIVE.png)
+
+*Historical native simulation capture.*
+
 ## Current evidence status
 - Native CODESYS final compilation **0 errors, 0 warnings** (Native_Repair.log). Actual built-in simulation **46/46 PASS**, 0 failed, 506.123 s (Tests/Native_Functional_Tests.json). Native 1440-record full-day replay, exact repeatability, row-wise balance/SOC checks and independent reference cross-check all passed.
 - No physical plant, grid connection, electrical protection or hardware I/O. No calibrated inverter, dynamic phasor, protection coordination, real data, vendor certification or economic optimality claim. All rates, ratings and weather inputs are synthetic and explicitly labeled.
